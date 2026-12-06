@@ -1,0 +1,49 @@
+# ======================================================
+# Problema 1: Evaluación del nivel de compromiso de sesiones
+# Estudiante: (Dalvis_Javier_Fonseca_Molina)
+# Curso: Fundamentos de Programación - UNAD
+# ======================================================
+
+# ----------------------
+# Función: clasificar_compromiso
+# Propósito: Determinar el nivel de compromiso según duración y clics
+# ----------------------
+def clasificar_compromiso(duracion, clics):
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+# ----------------------
+# Datos iniciales: Matriz con al menos 5 sesiones
+# Formato por fila: [ID del Cliente, Duración (seg), Número de clics]
+# ----------------------
+sesiones = [
+    [101, 200, 10],
+    [102, 50, 2],
+    [103, 120, 5],
+    [104, 90, 9],
+    [105, 300, 4]
+]
+
+# ----------------------
+# Procesamiento y Salida
+# ----------------------
+print("=" * 55)
+print("   INFORME DE NIVEL DE COMPROMISO DE CLIENTES")
+print("=" * 55)
+print(f"{'ID Cliente':<12} | {'Clasificación':^15}")
+print("-" * 55)
+
+for sesion in sesiones:
+    id_cliente = sesion[0]
+    duracion = sesion[1]
+    clics = sesion[2]
+    nivel = clasificar_compromiso(duracion, clics)
+    print(f"{id_cliente:<12} | {nivel:^15}")
+
+print("=" * 55)
+print("✅ Proceso finalizado correctamente.")
+
